@@ -1,0 +1,30 @@
+{
+  "name": "api-testing-ai-insights",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API contract tests with AI-assisted failure analysis.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:report": "playwright test && npm run analyze",
+    "analyze": "tsx src/ai/analyze-failures.ts test-results/results.json"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/express": "5.0.6",
+    "@types/node": "26.2.0",
+    "tsx": "4.23.12",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
